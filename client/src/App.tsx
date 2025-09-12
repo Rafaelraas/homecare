@@ -19,10 +19,11 @@ function Router() {
   return (
     <Switch>
       <Route path="/auth" component={AuthPage} />
-      <ProtectedRoute path="/" component={HomePage} />
+      <Route path="/" component={HomePage} />
       <Route path="/search" component={SearchResults} />
       <Route path="/professional/:id" component={ProfessionalProfile} />
       <ProtectedRoute path="/booking/:professionalId" component={BookingPage} />
+      <ProtectedRoute path="/dashboard" component={ProfessionalDashboard} />
       <ProtectedRoute path="/professional-dashboard" component={ProfessionalDashboard} />
       <ProtectedRoute path="/professional-setup" component={ProfessionalProfileSetup} />
       <ProtectedRoute path="/admin" component={AdminDashboard} />
