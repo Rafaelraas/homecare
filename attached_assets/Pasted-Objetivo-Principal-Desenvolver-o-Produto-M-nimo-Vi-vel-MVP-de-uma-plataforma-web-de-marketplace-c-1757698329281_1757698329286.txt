@@ -1,0 +1,124 @@
+Objetivo Principal:
+Desenvolver o Produto Mínimo Viável (MVP) de uma plataforma web de marketplace chamada "HomeCare". A plataforma conectará clientes (Tomadores de Serviço) que necessitam de cuidados domiciliares a profissionais de saúde qualificados (Prestadores de Serviço). O foco do MVP é validar o ciclo de transação principal: busca, agendamento, pagamento e avaliação em uma área geográfica limitada.
+
+Atores Principais (User Roles):
+
+Cliente (Tomador de Serviço): Pessoa que busca e contrata os serviços.
+
+Profissional (Prestador de Serviço): Profissional de saúde que oferece os serviços.
+
+Administrador: Equipe da plataforma que gerencia usuários e operações.
+
+Escopo de Funcionalidades do MVP:
+1. Jornada do Cliente (Frontend e Lógica Associada):
+
+Autenticação:
+
+Cadastro simples com nome, CPF, e-mail, senha e telefone.
+
+Login e recuperação de senha.
+
+Busca e Descoberta:
+
+Página inicial com uma barra de busca simples.
+
+Busca de profissionais por categoria (ex: Cuidador, Fisioterapeuta) e localização (cidade/CEP).
+
+Página de resultados exibindo uma lista de perfis de profissionais com foto, nome, categoria, preço/hora e avaliação média.
+
+Perfil do Profissional:
+
+Visualização do perfil completo do profissional, incluindo biografia, formação, um selo de "Verificado" (concedido pelo Admin) e avaliações (notas e comentários) de outros clientes.
+
+Agendamento e Pagamento:
+
+Fluxo de agendamento intuitivo: o cliente seleciona o profissional, define data de início/fim e a quantidade de horas por dia.
+
+Regra de Negócio: O sistema deve impor um limite de 8 horas por dia para um único profissional.
+
+O sistema calcula o valor total do serviço.
+
+Integração com um gateway de pagamento que suporte split de pagamento. O cliente deve poder pagar com Cartão de Crédito e PIX.   
+
+A solicitação de serviço fica com o status "Pendente" até a aceitação do profissional.
+
+Pós-Serviço:
+
+Após a conclusão do serviço, o cliente deve ser notificado para avaliar o profissional (escala de 1 a 5 estrelas e campo de comentário).
+
+2. Jornada do Profissional (Frontend e Lógica Associada):
+
+Autenticação e Onboarding:
+
+Cadastro detalhado: nome, CPF, endereço, contatos, chave PIX, categoria profissional.
+
+Upload de Documentos: Campo obrigatório para upload de certificados e registro profissional para verificação pelo Admin.
+
+Login e recuperação de senha.
+
+Gestão de Perfil e Agenda:
+
+Criação e edição do perfil público (foto, biografia, preço/hora).
+
+Ferramenta de calendário simples para definir dias e horários de disponibilidade.
+
+Gestão de Serviços:
+
+Painel para visualizar novas solicitações de serviço.
+
+Cada solicitação deve exibir os detalhes do serviço e o valor líquido a receber (já descontada a comissão da plataforma).
+
+Funcionalidade para "Aceitar" ou "Recusar" a solicitação.
+
+Pós-Serviço:
+
+Após a conclusão do serviço, o profissional deve ser notificado para avaliar o cliente (escala de 1 a 5 estrelas e campo de comentário).
+
+3. Painel do Administrador (Backoffice - Frontend e Lógica Associada):
+
+Autenticação Segura:
+
+Login exclusivo para administradores.
+
+Gestão de Usuários:
+
+Visualizar listas de Clientes e Profissionais cadastrados.
+
+Capacidade de visualizar perfis e suspender/ativar contas.
+
+Módulo de Verificação de Profissionais:
+
+Interface para visualizar os documentos enviados pelos profissionais.
+
+Funcionalidade para "Aprovar" ou "Rejeitar" um cadastro. A aprovação concede o selo "Verificado" ao perfil do profissional.
+
+Gestão de Transações:
+
+Visualizar um log de todas as transações realizadas na plataforma (agendamentos, valores, status do pagamento).
+
+Requisitos Técnicos:
+Stack Tecnológico Sugerido:
+
+Frontend: React ou Vue.js.
+
+Backend: Node.js (com Express.js) ou Python (com Django).
+
+Banco de Dados: PostgreSQL.
+
+Gateway de Pagamento:
+
+A implementação deve usar uma API de Split de Pagamento. A plataforma deve receber apenas sua comissão (ex: 20%), e o restante do valor deve ser direcionado diretamente para o profissional. Isso é um requisito    
+
+crítico e não negociável para garantir a conformidade fiscal.
+
+Design:
+
+A interface deve ser limpa, responsiva (funcionar bem em desktops e navegadores mobile) e intuitiva para todos os tipos de usuários.
+
+Entregáveis:
+
+Código-fonte completo e funcional da aplicação web, organizado em repositórios de frontend e backend.
+
+Um arquivo README.md com instruções claras sobre como configurar o ambiente, instalar as dependências e executar a aplicação localmente.
+
+Um script de banco de dados (SQL) para criar o schema inicial e popular com dados de exemplo (ex: 2-3 categorias de profissionais, alguns usuários de teste).
