@@ -19,7 +19,7 @@ import {
   type UserWithProfessional,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, desc, sql, avg, count, ilike, or } from "drizzle-orm";
+import { eq, and, desc, sql, avg, count, ilike, or, alias } from "drizzle-orm";
 
 export interface IStorage {
   // User operations
@@ -219,12 +219,14 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getServiceRequest(id: string): Promise<ServiceRequestWithDetails | undefined> {
+    const professionalUsers = alias(users, 'professionalUsers');
+    
     const [result] = await db
       .select()
       .from(serviceRequests)
       .innerJoin(users, eq(users.id, serviceRequests.clientId))
       .innerJoin(professionals, eq(professionals.id, serviceRequests.professionalId))
-      .innerJoin(users as any, eq((users as any).id, professionals.userId))
+      .innerJoin(professionalUsers, eq(professionalUsers.id, professionals.userId))
       .leftJoin(reviews, eq(reviews.serviceRequestId, serviceRequests.id))
       .where(eq(serviceRequests.id, id));
 
