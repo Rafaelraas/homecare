@@ -19,7 +19,7 @@ import {
   type UserWithProfessional,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, desc, sql, avg, count, ilike, or, alias } from "drizzle-orm";
+import { eq, and, desc, sql, avg, count, ilike} from "drizzle-orm";
 
 export interface IStorage {
   // User operations
